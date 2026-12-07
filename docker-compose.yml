@@ -91,7 +91,7 @@ services:
   # MANAGEMENT_OTLP_TRACING_ENDPOINT está definido (ver docs/local-development.md, secção Observabilidade).
   otel-collector:
     profiles: ["observability"]
-    image: otel/opentelemetry-collector:0.164.0
+    image: otel/opentelemetry-collector:0.166.0
     command: ["--config=/etc/otelcol/config.yaml"]
     volumes:
       - ./observability/otel-collector.yaml:/etc/otelcol/config.yaml:ro
@@ -126,7 +126,7 @@ services:
       - jaeger
 
   backend:
-    image: maven:3.9-eclipse-temurin-26
+    image: maven:3.10.0-eclipse-temurin-27
     working_dir: /workspace/backend
     command: mvn spring-boot:run
     env_file:
